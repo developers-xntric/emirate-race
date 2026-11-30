@@ -8,6 +8,7 @@ import SmoothScroll from "@/component/SmoothScroll";
 import FloatingCTA from "@/component/FloatingCTA";
 import MetaPixelPageView from "@/component/MetaPixelPageView";
 import PayloadLivePreviewListener from "@/component/PayloadLivePreviewListener";
+import { siteUrl } from "@/lib/site-url";
 
 const leagueSpartan = localFont({
   src: [
@@ -48,8 +49,10 @@ const tajawal = Tajawal({
   display: "swap",
 });
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: homeData.metadata.title,
   description: homeData.metadata.description,
+  alternates: { canonical: "/" },
   icons: {
     icon: "/favicon.png",
   },

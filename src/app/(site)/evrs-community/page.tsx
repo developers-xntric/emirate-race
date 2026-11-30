@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/evrs-community" },
   title: "EVRS Community Partners",
   description: "Your club. Seven villages. One journey. Join the Emirates Villages Run Series 2026 as a community partner.",
 };

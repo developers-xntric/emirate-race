@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import SiteLayout from "../(site)/layout";
+
+export const metadata: Metadata = { metadataBase: siteUrl };
 
 // The public race routes remain outside the site group because their folder
 // was held open by the local dev server. This is still a root layout, so it
