@@ -57,6 +57,7 @@ export default function Footer({
   const localizedRaceLinks = raceLinks.map((race, index) => ({ ...race, label: data.ui.navRaces[index]?.label ?? race.label }));
   const pressKitLabel = language === "ar" ? "\u0627\u0644\u062d\u0642\u064a\u0628\u0629 \u0627\u0644\u0625\u0639\u0644\u0627\u0645\u064a\u0629" : "Press Kit";
   type FooterLink = { label: string; href?: string; pressKit?: boolean };
+  type FooterLegalLink = string | { label: string; href?: string };
   const footerContent = data.footer as typeof data.footer & { links?: FooterLink[]; linksPrimary?: FooterLink[]; linksRaces?: FooterLink[]; preFooterLogo?: string };
   const cmsQuickLinks = footerContent.links;
   const cmsPrimaryLinks = footerContent.linksPrimary;
@@ -68,6 +69,12 @@ export default function Footer({
     { label: data.ui.nav.faqs, href: `${homeHrefPrefix}/faqs` },
     { label: pressKitLabel, pressKit: true },
   ];
+  const termsHref = `${homeHrefPrefix}/terms-and-conditions`;
+  const legalLinks = (data.footer.legal as FooterLegalLink[]).map((item) => {
+    const link = typeof item === "string" ? { label: item } : item;
+    const isTermsLink = link.label === "Terms and Conditions" || link.label === "الشروط والأحكام";
+    return { ...link, href: link.href || (isTermsLink ? termsHref : undefined) };
+  });
   const preFooterLogo = footerContent.preFooterLogo ?? data.assets.preFooterLogo;
   const columns: FooterLink[][] = cmsQuickLinks?.length
     ? [cmsQuickLinks.slice(0, Math.ceil(cmsQuickLinks.length / 2)), cmsQuickLinks.slice(Math.ceil(cmsQuickLinks.length / 2))]
@@ -193,14 +200,14 @@ export default function Footer({
           <div className="mt-4 md:mt-8 flex flex-wrap justify-between gap-4 border-t border-white/30 py-6 text-[12px] md:text-sm 2xl:text-base">
             <p>{data.footer.copyright}</p>
             <div className="flex flex-wrap gap-4">
-              {data.footer.legal.map((label, index) => (
-                <span key={label}>
+              {legalLinks.map((link, index) => (
+                <span key={link.label}>
                   {index > 0 && (
                     <span aria-hidden="true" className="me-4">
                       |
                     </span>
                   )}
-                  {label}
+                  {link.href ? <a href={link.href} className="hover:underline">{link.label}</a> : link.label}
                 </span>
               ))}
             </div>
