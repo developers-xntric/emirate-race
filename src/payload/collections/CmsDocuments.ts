@@ -307,7 +307,12 @@ export const CmsDocuments: CollectionConfig = {
     },
   },
   versions: { drafts: { autosave: true } },
-  access: { read: () => true },
+  access: {
+    // The public site can fetch published content, but draft documents and
+    // version history are available only to a signed-in CMS user.
+    read: ({ req }) => req.user ? true : { _status: { equals: "published" } },
+    readVersions: ({ req }) => Boolean(req.user),
+  },
   hooks: {
     afterRead: [({ doc, context }) => {
       if (context?.skipCmsEditorFieldOrdering) return doc;

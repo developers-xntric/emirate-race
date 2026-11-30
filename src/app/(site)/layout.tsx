@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   description: homeData.metadata.description,
   alternates: { canonical: "/" },
   icons: {
-    icon: "/favicon.png",
+    icon: "/mark7.svg",
   },
 };
 
